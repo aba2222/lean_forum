@@ -7,6 +7,7 @@ urlpatterns = [
     path('posts/', views.PostListView.as_view(), name='post_list'),
     path('posts/create/', views.post_create, name='post_create'),
     path('posts/<int:post_id>/', views.PostDetailView.as_view(), name='post_detail'),
+    path('posts/<int:post_id>/download/', views.post_download, name='post_download'),
     path('posts/<int:pk>/delete/', views.PostDeleteView.as_view(), name='post_delete'),
     path('posts/<int:post_id>/edit/', views.post_edit_view, name='post_edit'),
     path('posts/<int:post_id>/add-to-collection/', views.post_add_to_collection, name='post_add_to_collection'),
