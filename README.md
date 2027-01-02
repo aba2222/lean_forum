@@ -105,19 +105,9 @@ gunicorn lean_forum.wsgi:application --bind 0.0.0.0:8000
 
 ## API
 
-Read-only RESTful API. Anonymous read access; write operations require authentication.
-
-### List Posts
-
-```
-GET /api/posts/?limit=20&offset=0
-```
-
-### Post Detail (includes comments)
-
-```
-GET /api/posts/{id}/
-```
+Browse posts at `GET /api/forum/posts/`. Anonymous reads are supported, and
+writing posts or comments requires authentication. See the [REST API reference](docs/api.md)
+for endpoints, pagination, and authentication examples.
 
 ## Environment Variables
 

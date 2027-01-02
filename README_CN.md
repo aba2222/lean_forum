@@ -108,59 +108,8 @@ gunicorn lean_forum.wsgi:application --bind 0.0.0.0:8000
 
 ## API 文档
 
-基于 Django REST Framework，提供只读 RESTful API（匿名可读，写操作需认证）。
-
-### 帖子列表
-
-```
-GET /api/posts/
-```
-
-支持分页参数：`?limit=20&offset=0`
-
-响应示例：
-
-```json
-{
-  "count": 50,
-  "next": "/api/posts/?limit=20&offset=20",
-  "results": [
-    {
-      "id": 1,
-      "author": "username",
-      "title": "帖子标题",
-      "content": "帖子内容...",
-      "created_at": "2026-01-01T00:00:00Z"
-    }
-  ]
-}
-```
-
-### 帖子详情
-
-```
-GET /api/posts/{id}/
-```
-
-响应包含评论列表：
-
-```json
-{
-  "id": 1,
-  "author": "username",
-  "title": "帖子标题",
-  "content": "帖子内容...",
-  "created_at": "2026-01-01T00:00:00Z",
-  "comments": [
-    {
-      "id": 1,
-      "author": "username",
-      "content": "评论内容",
-      "created_at": "2026-01-01T00:00:00Z"
-    }
-  ]
-}
-```
+使用 `GET /api/forum/posts/` 浏览帖子。读取无需登录，发表帖子或评论需要认证。
+接口、分页和认证示例见 [REST API 参考（英文）](docs/api.md)。
 
 ## 环境变量
 
