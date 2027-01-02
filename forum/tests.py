@@ -120,6 +120,20 @@ class ForumTests(TestCase):
         self.assertEqual(c.author, self.user)
         self.assertEqual(c.content, 'nice')
 
+    def test_anonymous_reader_can_download_the_original_markdown(self):
+        markdown = '# 示例\n\n**Lean**\n\n```lean\n#check Nat\n```\n'
+        post = Post.objects.create(author=self.user, title='Download example', content=markdown)
+        download = reverse('post_download', kwargs={'post_id': post.id})
+
+        detail = self.client.get(reverse('post_detail', kwargs={'post_id': post.id}))
+        self.assertContains(detail, f'href="{download}"')
+
+        response = self.client.get(download)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response['Content-Type'], 'text/markdown; charset=utf-8')
+        self.assertEqual(response['Content-Disposition'], f'attachment; filename="post-{post.id}.md"')
+        self.assertEqual(response.content.decode('utf-8'), markdown)
+
     def test_rate_item_and_unique_constraint(self):
         url = reverse('rate_item', kwargs={'item_id': self.item.id})
 

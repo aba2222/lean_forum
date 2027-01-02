@@ -3,14 +3,14 @@ import re, random
 from django.db.models import F, Sum
 from django.db.models import Q
 from django.db import models as db_models
-from django.http import JsonResponse
+from django.http import HttpResponse, JsonResponse
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.contrib.auth.models import User
 from django.shortcuts import get_object_or_404, redirect, render
 from django.core.paginator import Paginator
 from django.contrib.auth.decorators import login_required
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_safe
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.views.generic import ListView, View, DeleteView
@@ -175,6 +175,16 @@ class PostDetailView(View):
                 messages.warning(request, f'[{field}] {err}')
         ctx = _post_detail_context(post, request, comment_form=forms)
         return render(request, 'forum/post_detail.html', ctx)
+
+
+@require_safe
+def post_download(request, post_id):
+    post = get_object_or_404(Post, id=post_id)
+    return HttpResponse(
+        post.content,
+        content_type='text/markdown; charset=utf-8',
+        headers={'Content-Disposition': f'attachment; filename="post-{post.id}.md"'},
+    )
 
 
 class LoginView(View):

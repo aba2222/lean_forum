@@ -57,8 +57,9 @@
           <span aria-hidden="true">{% include 'forum/icons/eye.svg' %}</span>
           {{ post.views }}
         </div>
-        {% if can_delete %}
-          <div class="post-actions d-flex gap-2">
+        <div class="post-actions d-flex gap-2">
+          <a href="{% url 'post_download' post_id=post.id %}" class="text-muted">下载 Markdown</a>
+          {% if can_delete %}
             <a
               href="{% url 'post_edit' post_id=post.id %}"
               class="text-muted"
@@ -83,8 +84,8 @@
               <span aria-hidden="true">{% include 'forum/icons/trash.svg' %}</span>
               <span class="visually-hidden">删除帖子</span>
             </a>
-          </div>
-        {% endif %}
+          {% endif %}
+        </div>
       </div>
     </header>
 
